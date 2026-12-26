@@ -1,0 +1,17 @@
+{
+  "detour": "\\delta(a,b,c)\\;=\\;T(a,b)+T(b,c)-T(a,c)\\;\\ge\\;0",
+  "between": "\\delta(A,x,B)\\approx 0",
+  "past": "\\delta(S,L,x)\\approx 0",
+  "before": "\\delta(S,x,L)\\approx 0",
+  "eikonal": "\\lVert\\nabla T(x)\\rVert=c(x),\\qquad T(L)=0",
+  "upwind": "T=\\frac{a+b+\\sqrt{\\,2c^2h^2-(a-b)^2\\,}}{2}\\quad\\text{while}\\quad |a-b|<ch",
+  "bayes": "p(x\\mid\\text{words})\\;\\propto\\;p_0(x)\\sum_{s}w_s\\prod_{i}\\Big[(1-\\varepsilon)\\sum_{j}\\pi_{ij}\\,f_i(x;\\,L_j,\\,s)+\\varepsilon\\,\\bar f_i\\Big]",
+  "tv": "\\text{share that must fly}\\;=\\;\\tfrac12\\sum_x\\lvert p(x)-q(x)\\rvert",
+  "tvproof": "\\sum_x q(x)-\\min\\!\\big(p(x),q(x)\\big)=\\tfrac12\\sum_x\\lvert p(x)-q(x)\\rvert",
+  "info": "I(X;A)\\;=\\;h\\Big(\\sum_x p(x)\\,q(x)\\Big)-\\sum_x p(x)\\,h\\big(q(x)\\big)",
+  "entropy": "h(u)=-u\\log_2 u-(1-u)\\log_2(1-u)",
+  "loss": "\\Lambda(p)=\\min_{a}\\sum_x p(x)\\,\\lVert x-a\\rVert\\,\\frac{1.35}{1.25\\ \\text{m/s}}",
+  "voi": "\\Lambda(p)-\\mathbb{E}\\big[\\Lambda(p\\mid A)\\big]\\;>\\;15\\ \\text{s}",
+  "near": "\\log k\\mid y_{1:n}\\;\\sim\\;\\mathcal N\\!\\left(\\frac{\\sum_i y_i/\\sigma^2}{1/\\tau^2+n/\\sigma^2},\\;\\frac{1}{1/\\tau^2+n/\\sigma^2}\\right)",
+  "plume": "C(d,y)\\;\\propto\\;\\frac{Q}{u\\,\\sigma_y(d)\\,\\sigma_z(d)}\\,\\exp\\!\\left(-\\frac{y^2}{2\\sigma_y(d)^2}\\right)"
+}

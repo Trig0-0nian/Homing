@@ -1,0 +1,115 @@
+/* Meaning first, colour second. Components may only use these names. Each block that changes
+   the ground a component sits on (.on-surface, .on-rail) restates the same names for it, so a
+   button never has to know where it is. tests/contrast.jsx checks every pair below. */
+
+:root {
+  --bg-canvas: #f0b434;
+  --bg-surface: #fffaf0;
+  --bg-elevated: #ffffff;
+  --bg-rail: #1d1a16;
+  --bg-hover: #f7c964;
+
+  --text-primary: #1d1a16;
+  --text-secondary: #57410f;
+  --text-landmark: #a02812;
+  --text-idle: #6b5119;
+
+  --border-subtle: #c98f1c;
+  --border-strong: #1d1a16;
+
+  --accent-primary: #a32a16;
+  --accent-hover: #7f1d0d;
+  --text-on-accent: #fffaf0;
+  --accent-text: #7c1b0b;
+
+  --status-ok: #123f3a;
+  --status-warn: #573300;
+  --status-error: #7c1b0b;
+  --status-info: #123f3a;
+
+  --focus: #15433f;
+  --water: #1f5b55;
+  --halo: #f0b434;
+  --chart-main: #a32a16;
+  --chart-track: #d79c22;
+
+  --elev-1: 0 1px 2px rgb(74 44 4 / .22);
+  --elev-2: 0 1px 2px rgb(74 44 4 / .2), 0 10px 26px -10px rgb(74 44 4 / .5);
+  --elev-3: 0 2px 4px rgb(74 44 4 / .2), 0 22px 50px -16px rgb(74 44 4 / .6);
+
+  --dur-1: 120ms; --dur-2: 180ms; --dur-3: 220ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 28px; --s7: 40px;
+  --r1: 3px; --r2: 6px;
+
+  --t-meta: 13px; --t-body: 15px; --t-lead: 17px; --t-title: 24px; --t-figure: 68px;
+
+  --rail: 76px; --top: 60px; --foot: 40px; --drawer: 348px; --panel: 400px; --pad: 24px;
+}
+:root[data-rail="wide"] { --rail: 232px; }
+
+.on-surface {
+  --bg-hover: #f7ecd2;
+  --text-secondary: #685a3f;
+  --text-idle: #756748;
+  --border-subtle: #e4d7b8;
+  --accent-text: #9a2511;
+  --status-ok: #1f5b55;
+  --status-info: #1f5b55;
+  --chart-track: #ecdfc0;
+  --halo: #fffaf0;
+}
+.on-rail {
+  --bg-hover: #322c24;
+  --text-primary: #fffaf0;
+  --text-secondary: #cdbb94;
+  --border-subtle: #3b342a;
+  --border-strong: #cdbb94;
+  --accent-text: #f0b434;
+  --focus: #f0b434;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg-canvas: #1f2c31;
+  --bg-surface: #2a393f;
+  --bg-elevated: #33444a;
+  --bg-rail: #131b1e;
+  --bg-hover: #2c3d43;
+
+  --text-primary: #f6eedb;
+  --text-secondary: #bcc0b1;
+  --text-landmark: #f5bd49;
+  --text-idle: #a3aba2;
+
+  --border-subtle: #40525a;
+  --border-strong: #cfd0be;
+
+  --accent-primary: #f0b434;
+  --accent-hover: #ffd071;
+  --text-on-accent: #1d1a16;
+  --accent-text: #f5c25a;
+
+  --status-ok: #8fd0bf;
+  --status-warn: #f5c25a;
+  --status-error: #ffa58f;
+  --status-info: #8fd0bf;
+
+  --focus: #f5c25a;
+  --water: #0f1b22;
+  --halo: #1f2c31;
+  --chart-main: #f0b434;
+  --chart-track: #3d4f56;
+
+  --elev-1: 0 1px 2px rgb(0 0 0 / .4);
+  --elev-2: 0 1px 2px rgb(0 0 0 / .4), 0 10px 26px -10px rgb(0 0 0 / .75);
+  --elev-3: 0 2px 4px rgb(0 0 0 / .4), 0 22px 50px -16px rgb(0 0 0 / .85);
+}
+:root[data-theme="night"] .on-surface { --bg-hover: #384a51; --accent-text: #f5c25a; --status-ok: #8fd0bf; --status-info: #8fd0bf; --text-secondary: #c3c7b9; --text-idle: #aeb5ab; --border-subtle: #4a5d65; --chart-track: #465860; --halo: #2a393f; }
+:root[data-theme="night"] .on-rail { --bg-hover: #223036; --border-subtle: #2b3a40; --text-secondary: #b9bdae; }
+
+@media (max-height: 760px) and (min-width: 900px) { :root { --top: 54px; --t-figure: 54px; } }
+@media (max-width: 1279px) { :root { --panel: 344px; --drawer: 320px; --pad: 20px; } }
+@media (max-width: 899px) { :root { --rail: 0px; --pad: 16px; --panel: 100%; --top: 56px; --foot: auto; } }
+@media (prefers-reduced-motion: reduce) { :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; } }

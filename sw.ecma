@@ -1,0 +1,25 @@
+// Keeps the last good copy of the page, so its web address still opens with no signal.
+// With a signal the newest page always wins. The file is called .ecma because mail services
+// throw away zips with a .js inside; web servers send both as JavaScript.
+const SHELF = "homing-page", HOME = new URL("./", self.location).pathname;
+const isPage = (r) => { const u = new URL(r.url); return r.mode === "navigate" && u.origin === self.location.origin && (u.pathname === HOME || u.pathname === HOME + "index.html"); };
+
+self.addEventListener("install", (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(SHELF).then((c) => c.add(new Request("./", { cache: "no-cache" }))));
+});
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+
+self.addEventListener("fetch", (e) => {
+  if (!isPage(e.request)) return;
+  const fresh = fetch(e.request).then(async (r) => { if (r.ok) await (await caches.open(SHELF)).put("./", r.clone()); return r; });
+  e.waitUntil(fresh.catch(() => {}));
+  e.respondWith((async () => {
+    const kept = await (await caches.open(SHELF)).match("./");
+    if (!kept) return fresh;
+    // One bar of signal is worse than none. After four seconds, stop waiting for it.
+    const late = new Promise((ok) => setTimeout(ok, 4000, null));
+    const r = await Promise.race([fresh, late]).catch(() => null);
+    return r?.ok ? r : kept;
+  })());
+});

@@ -1,0 +1,25 @@
+{
+  "name": "homing",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Finds people who have no address from the way they describe where they are.",
+  "homepage": "",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild scripts/build.jsx --bundle --platform=node --format=cjs --packages=external --define:import.meta={} --outfile=.cache/build.cjs --log-level=warning && node .cache/build.cjs",
+    "test": "esbuild tests/all.jsx tests/workspace.jsx tests/contrast.jsx --bundle --platform=node --format=cjs --external:ws --external:aedes --define:__MATH__={} --outdir=.cache/tests --out-extension:.js=.cjs --log-level=warning && node --test .cache/tests/all.cjs .cache/tests/workspace.cjs .cache/tests/contrast.cjs",
+    "check": "tsc -p .",
+    "evaluate": "esbuild scripts/evaluate.jsx --bundle --platform=node --outfile=.cache/evaluate.cjs --log-level=warning && node .cache/evaluate.cjs",
+    "start": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "aedes": "^2.2.1",
+    "earcut": "^3.3.0",
+    "esbuild": "^0.28.2",
+    "temml": "^0.14.1",
+    "typescript": "^7.1.2",
+    "valibot": "^1.6.0",
+    "ws": "^8.23.4"
+  }
+}

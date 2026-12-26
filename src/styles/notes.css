@@ -1,0 +1,28 @@
+/* The notes page: bottle green, one column, room to read. */
+.notes{--text-primary:#eef0e2;--text-secondary:#b9d2cb;--bg-hover:#1d524d;--focus:#f0b434;--status-error:#ffb7a3;--border-strong:#7fb3ab;color-scheme:dark;position:fixed;inset:0;z-index:30;overflow:auto;background:#15433f;color:#eef0e2;font-size:18.5px;line-height:1.55;display:none;scrollbar-color:#f0b434 #15433f}
+.reading .notes{display:block}
+.notes>*{max-width:720px;margin-inline:auto;padding-inline:22px}
+.notes h1{font-size:clamp(46px,7vw,82px);line-height:.92;font-weight:800;font-stretch:84%;color:#f0b434;padding-top:26px;outline:none;letter-spacing:-.015em}
+.notes .lead{font-size:23px;line-height:1.38;padding-top:20px;font-weight:500}
+.notes h2{font-size:31px;line-height:1.05;font-weight:800;font-stretch:88%;color:#f0b434;margin:62px 0 14px}
+.notes p,.notes ul{margin-bottom:15px}.notes ul{padding-left:20px}.notes li{margin-bottom:8px}
+.notes a{text-decoration-thickness:1.5px;text-underline-offset:3px}.notes a:hover{color:#f0b434}
+.notes i{font-style:normal;font-family:"Homing Math",math}
+.back{display:block;font-weight:700;padding-top:30px}.back:last-child{padding-bottom:70px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:10px 0 18px;font-size:22px;color:#fffaf0;scrollbar-width:thin}
+math{font-family:"Homing Math","STIX Two Math","Cambria Math",math}
+.in math{font-size:1.04em}
+.notes table{border-collapse:collapse;width:100%;font-size:16.5px;font-feature-settings:"tnum";margin-bottom:18px}
+.notes th,.notes td{text-align:left;padding:8px 14px 5px 0;border-top:1px solid #3d6a65;font-weight:500;vertical-align:top}.notes thead th{border:0;color:#a9c9c2;line-height:1.2}.notes tbody th{font-weight:700}.notes .hot{color:#f0b434;font-weight:800}
+.scroll{overflow-x:auto}
+figure{margin:22px 0 30px}
+.fig{width:100%;aspect-ratio:16/10;display:block;border-radius:4px;touch-action:none;cursor:crosshair;margin:10px 0}
+.notes .tabs button[aria-pressed="true"]{background:#f0b434;color:#1d1a16}
+.read{font-size:16px;font-feature-settings:"tnum";color:#cfe0da}
+.chart figcaption{font-weight:700;margin-bottom:6px;line-height:1.25}.plot{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}.chart text{fill:#b9d2cb;font-size:14px;font-weight:500;font-feature-settings:"tnum"}.chart .end{fill:#fffaf0;font-weight:700}
+.grid{stroke:#2e5b56;stroke-width:1}.line{fill:none;stroke:#7fb3ab;stroke-width:2}.line.main{stroke:#f0b434;stroke-width:3}.dot{fill:#7fb3ab;stroke:#15433f;stroke-width:2}.dot.main{fill:#f0b434}
+.tip{position:absolute;top:6px;translate:-50% 0;background:#fffaf0;color:#1d1a16;font-size:14.5px;line-height:1.3;padding:8px 11px 6px;border-radius:3px;display:grid;pointer-events:none;white-space:nowrap}
+.chart details{font-size:15px;color:#b9d2cb}.chart details table{font-size:15px;margin-top:6px}
+.notes .pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:none}.notes .pair figure{margin:8px 0 16px}
+@media (max-width:700px){.notes .pair{grid-template-columns:1fr;gap:6px}.notes{font-size:17.5px}.eq{font-size:18px}}
